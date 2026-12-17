@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silicon From Zero — 24-Day Semiconductor Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <button id="menuToggle" class="icon-btn" aria-label="Toggle curriculum menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="brand-compact">
+        <span class="brand-dot"></span>
+        <span>Silicon From Zero</span>
+      </div>
+      <button id="themeToggleMobile" class="icon-btn" aria-label="Toggle color theme">◐</button>
+    </header>
+
+    <!-- Sidebar Backdrop (mobile) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Curriculum Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">Si</div>
+          <div>
+            <h1 class="brand-title">Silicon From Zero</h1>
+            <p class="brand-sub">Dec 18 – Jan 10 Mastery</p>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Switch dark/light theme" aria-label="Switch theme">◐</button>
+      </div>
+
+      <!-- Progress Card -->
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span>Mastery Progress</span>
+          <span id="progressText" class="mono">0 / 24</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Curriculum Navigation -->
+      <nav id="curriculumNav" class="curriculum-nav" aria-label="24-Day Curriculum"></nav>
+    </aside>
+
+    <!-- Main Lesson Content -->
+    <main class="main-pane">
+      <div id="lessonContainer" class="lesson-container">
+        <div class="loading-state">Loading module…</div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
