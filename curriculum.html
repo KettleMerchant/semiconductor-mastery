@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Day Curriculum — Silicon From Zero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="page-wrap">
+    <div class="page-header">
+      <span class="eyebrow">24 Daily Interactive Modules · Dec 18 – Jan 10</span>
+      <h1 class="page-title">End-to-End Semiconductor Curriculum</h1>
+      <p class="page-lead">
+        Five structured engineering phases taking you from crystal band theory to PN junctions, 2 nm Gate-All-Around transistors, CMOS VLSI chip design, and ASML EUV nanofabrication.
+      </p>
+    </div>
+
+    <div class="filter-toolbar">
+      <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter modules">
+        <button class="filter-pill active" data-filter="all">All 24 Days</button>
+        <button class="filter-pill" data-filter="unlocked">Unlocked</button>
+        <button class="filter-pill" data-filter="completed">Mastered</button>
+        <button class="filter-pill" data-filter="phase-1">Phase 1</button>
+        <button class="filter-pill" data-filter="phase-2">Phase 2</button>
+        <button class="filter-pill" data-filter="phase-3">Phase 3</button>
+        <button class="filter-pill" data-filter="phase-4">Phase 4</button>
+        <button class="filter-pill" data-filter="phase-5">Phase 5</button>
+      </div>
+      <input id="catalogSearch" type="search" class="search-input" placeholder="Search topics (e.g. FinFET, EUV, doping)…" aria-label="Search modules" />
+    </div>
+
+    <div id="catalogGrid" class="catalog-grid"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module" src="./js/curriculum.js"></script>
+</body>
+</html>

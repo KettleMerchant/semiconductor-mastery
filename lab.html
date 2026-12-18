@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Physics Lab — Silicon From Zero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="page-wrap">
+    <div class="page-header">
+      <span class="eyebrow">Interactive Sandbox · Real-Time Solid-State Simulators</span>
+      <h1 class="page-title">Virtual Semiconductor Physics Lab</h1>
+      <p class="page-lead">
+        Experiment freely with band gaps across 6 engineering materials or inspect a 2D silicon covalent lattice at the atomic level to see electron-hole pair generation and hole hopping in slow motion.
+      </p>
+    </div>
+
+    <!-- Workbench Selector -->
+    <div class="filter-toolbar" style="margin-bottom: 30px;">
+      <div class="filter-pills" id="benchTabs" role="tablist">
+        <button class="filter-pill active" data-bench="bands">Workbench 1 · 6-Material Band Gap Explorer</button>
+        <button class="filter-pill" data-bench="lattice">Workbench 2 · 2D Silicon Covalent Lattice &amp; Hole Microscope</button>
+      </div>
+      <span class="mono" style="font-size: 0.78rem; color: var(--muted);">60 FPS Interactive Canvas</span>
+    </div>
+
+    <!-- Workbench 1: 6-Material Band Gap Explorer -->
+    <section id="benchBands" class="section-card">
+      <h2>Workbench 1: Band Gap &amp; Thermal Carrier Excitation Across 6 Materials</h2>
+      <p style="color: var(--muted);">Compare narrow-gap Germanium ($0.66\text{ eV}$), standard Silicon ($1.12\text{ eV}$), optoelectronic GaAs ($1.42\text{ eV}$), wide-bandgap EV power semiconductor SiC ($3.26\text{ eV}$), Copper, and $\text{SiO}_2$ gate oxide.</p>
+
+      <div class="sim-box">
+        <div class="sim-controls">
+          <div class="seg-group" id="labMatBtns">
+            <button class="seg-btn" data-mat="cu">Cu (0 eV)</button>
+            <button class="seg-btn" data-mat="ge">Ge (0.66 eV)</button>
+            <button class="seg-btn active" data-mat="si">Si (1.12 eV)</button>
+            <button class="seg-btn" data-mat="gaas">GaAs (1.42 eV)</button>
+            <button class="seg-btn" data-mat="sic">SiC (3.26 eV)</button>
+            <button class="seg-btn" data-mat="sio2">SiO₂ (9.0 eV)</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+            <div class="slider-wrap">
+              <label for="labTemp">Temp:</label>
+              <input id="labTemp" type="range" min="0" max="800" step="10" value="300" />
+              <span id="labTempRead" class="mono" style="min-width: 58px;">300 K</span>
+            </div>
+            <div class="slider-wrap">
+              <label for="labVoltage">Bias:</label>
+              <input id="labVoltage" type="range" min="0" max="5" step="0.5" value="1.5" />
+              <span id="labVoltRead" class="mono" style="min-width: 48px;">1.5 V</span>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="labBandCanvas" class="sim-canvas" style="height: 310px;"></canvas>
+
+        <div class="sim-readout-bar">
+          <span id="labBandSummary">Silicon (1.12 eV): workhorse of CMOS logic—low leakage at 300 K.</span>
+          <span id="labThermalRead" class="mono" style="color: var(--fg-high);">kT = 25.9 meV</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workbench 2: 2D Covalent Lattice Microscope -->
+    <section id="benchLattice" class="section-card" style="display: none;">
+      <h2>Workbench 2: 2D Silicon Crystal Lattice — Bond Breaking &amp; Hole Hopping</h2>
+      <p style="color: var(--muted);">Each Silicon atom shares 4 valence electrons with its 4 neighbors. Inject a thermal/photon kick to break covalent bonds, then apply an electric field to watch free electrons zip through interstitial space while valence electrons hop into adjacent holes!</p>
+
+      <div class="sim-box">
+        <div class="sim-controls">
+          <div class="seg-group">
+            <button id="kickBondBtn" class="primary-btn" style="padding: 8px 16px; font-size: 0.82rem;">⚡ Break Covalent Bond (+1 e⁻/h⁺ pair)</button>
+            <button id="resetLatticeBtn" class="seg-btn">Reset Pure Crystal (0 K)</button>
+          </div>
+          <div class="seg-group" id="fieldDirGroup">
+            <button class="seg-btn" data-dir="-1">← E-Field Left</button>
+            <button class="seg-btn" data-dir="0">E-Field OFF</button>
+            <button class="seg-btn active" data-dir="1">E-Field Right →</button>
+          </div>
+        </div>
+
+        <canvas id="latticeCanvas" class="sim-canvas" style="height: 330px;"></canvas>
+
+        <div class="sim-readout-bar">
+          <span id="latticeStatus">Click "Break Covalent Bond" to free a valence electron into the crystal!</span>
+          <span id="latticeCount" class="mono" style="color: var(--fg-high);">Free e⁻: 1 · Holes h⁺: 1</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module" src="./js/lab.js"></script>
+</body>
+</html>

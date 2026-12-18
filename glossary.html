@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossary &amp; Constants — Silicon From Zero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="page-wrap">
+    <div class="page-header">
+      <span class="eyebrow">Silicon Engineering Reference · Equations &amp; Definitions</span>
+      <h1 class="page-title">Semiconductor Glossary &amp; Constants</h1>
+      <p class="page-lead">
+        Your pocket reference sheet for fundamental silicon numbers at room temperature ($300\text{ K}$) and crystal-clear definitions across device physics, CMOS design, and nanofabrication.
+      </p>
+    </div>
+
+    <!-- Physical Constants Table -->
+    <section aria-label="Silicon Physical Constants">
+      <div class="section-heading-row">
+        <h2>Essential Room-Temperature Silicon Constants ($T = 300\text{ K}$)</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Quantity</th>
+              <th>Symbol</th>
+              <th>Value (at $300\text{ K}$)</th>
+              <th>Physical Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Silicon Band Gap</strong></td>
+              <td class="mono">$E_g$</td>
+              <td class="mono">$1.12\text{ eV}$</td>
+              <td>Minimum energy required to free a valence electron into the conduction band</td>
+            </tr>
+            <tr>
+              <td><strong>Thermal Energy / Voltage</strong></td>
+              <td class="mono">$k_B T$ / $V_T$</td>
+              <td class="mono">$0.02585\text{ eV}$ ($25.85\text{ mV}$)</td>
+              <td>Average atomic thermal jiggle energy; sets the $60\text{ mV/dec}$ MOSFET switching limit</td>
+            </tr>
+            <tr>
+              <td><strong>Intrinsic Carrier Density</strong></td>
+              <td class="mono">$n_i$</td>
+              <td class="mono">$1.0 \times 10^{10}\text{ cm}^{-3}$</td>
+              <td>Free electron (and hole) count per $\text{cm}^3$ in pure undoped silicon at $300\text{ K}$</td>
+            </tr>
+            <tr>
+              <td><strong>Silicon Atomic Density</strong></td>
+              <td class="mono">$N_{\text{Si}}$</td>
+              <td class="mono">$5.0 \times 10^{22}\text{ atoms/cm}^3$</td>
+              <td>Total silicon atoms per cubic centimeter (~5 trillion atoms per 1 intrinsic carrier!)</td>
+            </tr>
+            <tr>
+              <td><strong>Elementary Charge</strong></td>
+              <td class="mono">$q$</td>
+              <td class="mono">$1.602 \times 10^{-19}\text{ C}$</td>
+              <td>Magnitude of electrical charge carried by one electron ($-q$) or one hole ($+q$)</td>
+            </tr>
+            <tr>
+              <td><strong>Electron / Hole Mobility (Si)</strong></td>
+              <td class="mono">$\mu_n$ / $\mu_p$</td>
+              <td class="mono">$\sim 1400$ / $\sim 450\text{ cm}^2/\text{V}\cdot\text{s}$</td>
+              <td>Why NMOS transistors conduct ~3× faster than PMOS transistors of equal size</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Searchable Glossary -->
+    <section>
+      <div class="filter-toolbar">
+        <div class="filter-pills" id="glossFilterPills">
+          <button class="filter-pill active" data-phase="all">All Phases</button>
+          <button class="filter-pill" data-phase="1">Phase 1 · Bands</button>
+          <button class="filter-pill" data-phase="2">Phase 2 · Junctions</button>
+          <button class="filter-pill" data-phase="3">Phase 3 · MOSFETs</button>
+          <button class="filter-pill" data-phase="4">Phase 4 · CMOS/VLSI</button>
+          <button class="filter-pill" data-phase="5">Phase 5 · EUV Fab</button>
+        </div>
+        <input id="glossSearch" type="search" class="search-input" placeholder="Filter terms (e.g. hole, depletion, EUV)…" aria-label="Search glossary" />
+      </div>
+
+      <div id="glossaryGrid" class="glossary-grid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module" src="./js/glossary.js"></script>
+</body>
+</html>

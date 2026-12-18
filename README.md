@@ -1,9 +1,11 @@
-# Silicon From Zero — 24-Day Semiconductor Mastery
+# Silicon From Zero — Semiconductor Engineering Academy
 
-Interactive daily semiconductor physics, device engineering, CMOS VLSI, and EUV nanofabrication course (December 18, 2026 – January 10, 2027).
+A standalone multi-page interactive semiconductor mastery platform (December 18, 2026 – January 10, 2027).
 
-## Architecture
-- `index.html` & `styles.css`: Responsive dark/light course shell with KaTeX math and local progress persistence.
-- `lessons/manifest.js`: Full 24-day schedule across 5 phases.
-- `lessons/day-XX.js`: Self-contained interactive modules with live HTML5 `<canvas>` physics simulators and self-graded quizzes.
-- Zero build step required — pure static ES Modules hosted via GitHub Pages.
+## Pages
+- `index.html` — **Home & Mastery Dashboard** (300 mm Silicon Wafer hero simulation, completion & quiz metrics, 5-Phase roadmap)
+- `curriculum.html` — **24-Day Curriculum Catalog** (filterable by phase, unlock status, mastery, and keyword search)
+- `lesson.html?day=day-XX` — **Interactive Classroom** (daily physics walkthrough, live HTML5 `<canvas>` simulator, KaTeX math, curated videos/courses, and self-graded exit quiz)
+- `lab.html` — **Virtual Semiconductor Physics Lab** (6-material Band Gap Explorer + 2D Silicon Covalent Crystal & Hole-Hopping Microscope)
+- `library.html` — **Videos & Online Courses Library** (auto-aggregated YouTube animations & free university courses)
+- `glossary.html` — **Glossary & Physical Constants** ($300\text{ K}$ silicon constants table + searchable 5-phase engineering encyclopedia)

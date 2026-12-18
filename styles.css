@@ -1,41 +1,38 @@
 /* ==========================================================================
-   Silicon From Zero — Dark-First Design System
-   Inspired by the 9 Essential Principles of Dark UI Design:
+   Silicon From Zero — Multi-Page Dark-First Design System
+   Built on the 9 Essential Principles of Dark UI Design:
    1. No pure #000000 or #FFFFFF surfaces
-   2. Dimmed off-white typography hierarchy (88% / 74% / 52%) to prevent halation
-   3. Generous negative space & breathing room
-   4. Desaturated pastel-tonal accents (no vibrating neon saturation)
-   5. Preserved crystalline "14 Si" brand identity
-   6. Progressive tonal surface elevation instead of dark drop-shadows
+   2. Anti-halation off-white typography scale (89% / 76% / 54% / 36%)
+   3. Generous negative space & wide editorial layout
+   4. Desaturated 200/300-range pastel accents (no optical vibration)
+   5. Preserved "14 Si" crystalline element identity
+   6. 4-step tonal surface elevation (#121418 -> #181b21 -> #1f232b -> #272c36), zero dark shadows
    7. WCAG AA+ contrast & keyboard focus rings
-   8. Dimmed/harmonized simulator & media surfaces
+   8. Dimmed/harmonized simulator & equation surfaces
    9. User theme choice (Dark / System Auto / Light)
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  /* Tonal Elevation Ladder (0 = deepest base -> 3 = highest interactive layer) */
   --surface-0: #121418;
   --surface-1: #181b21;
   --surface-2: #1f232b;
   --surface-3: #272c36;
+  --nav-bg: rgba(18, 20, 24, 0.84);
 
-  /* Subtle hairline borders + top-edge light catch instead of drop shadows */
   --border: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --elevation-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --card-shadow: none;
 
-  /* Anti-halation Typography Hierarchy (never #FFFFFF) */
-  --fg-high: rgba(241, 245, 249, 0.89);   /* Headings & primary labels */
-  --fg: rgba(232, 238, 245, 0.76);        /* Comfortable long-form body copy */
-  --muted: rgba(218, 226, 236, 0.54);     /* Captions & secondary metadata */
-  --subtle: rgba(218, 226, 236, 0.36);    /* Disabled / locked states */
+  --fg-high: rgba(241, 245, 249, 0.90);
+  --fg: rgba(232, 238, 245, 0.76);
+  --muted: rgba(218, 226, 236, 0.54);
+  --subtle: rgba(218, 226, 236, 0.36);
 
-  /* Desaturated 200/300-range Accents (zero optical vibration on dark grays) */
   --accent: #7cc4e8;
   --accent-hover: #96d2f0;
-  --accent-ink: #0d151c;                  /* Dark ink on filled accent buttons */
+  --accent-ink: #0d151c;
   --accent-soft: rgba(124, 196, 232, 0.12);
   --accent-border: rgba(124, 196, 232, 0.28);
 
@@ -46,13 +43,12 @@
   --green: #7bcba0;
   --green-ink: #0c1a13;
   --green-soft: rgba(123, 203, 160, 0.12);
-  --green-border: rgba(123, 203, 160, 0.3);
+  --green-border: rgba(123, 203, 160, 0.30);
 
   --red: #e58c8a;
   --red-soft: rgba(229, 140, 138, 0.12);
-  --red-border: rgba(229, 140, 138, 0.3);
+  --red-border: rgba(229, 140, 138, 0.30);
 
-  /* Brand Identity Tile (preserved across themes) */
   --brand-grad: linear-gradient(135deg, #3b82a6, #4f5d95);
   --sim-stage: #15181e;
 }
@@ -62,6 +58,7 @@
   --surface-1: #ffffff;
   --surface-2: #f8fafc;
   --surface-3: #eef2f6;
+  --nav-bg: rgba(255, 255, 255, 0.88);
 
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.16);
@@ -107,13 +104,14 @@ html, body {
   color: var(--fg);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.72;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* WCAG Accessible Focus Ring */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -123,85 +121,65 @@ html, body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-.app-shell {
-  display: flex;
-  min-height: 100vh;
+a {
+  color: var(--accent);
 }
 
-/* Mobile Header */
-.mobile-header {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 58px;
-  padding: 0 18px;
-  background: var(--surface-1);
-  border-bottom: 1px solid var(--border);
-  align-items: center;
-  justify-content: space-between;
-  z-index: 40;
-}
-
-.brand-compact {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 600;
-  font-size: 0.94rem;
-  color: var(--fg-high);
-}
-
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* Sidebar — Surface Level 1 */
-.sidebar {
-  width: 332px;
-  flex-shrink: 0;
-  background: var(--surface-1);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
+/* ==========================================================================
+   Top Multi-Page Website Navbar
+   ========================================================================== */
+.site-navbar {
   position: sticky;
   top: 0;
+  z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
 
-.sidebar-header {
-  padding: 24px 22px 18px;
-}
-
-.brand {
+.nav-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  height: 70px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-/* Periodic Element Brand Mark (Principle 5: Brand Identity) */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+}
+
 .element-tile {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 11px;
   background: var(--brand-grad);
-  color: rgba(255, 255, 255, 0.93);
+  color: rgba(255, 255, 255, 0.94);
   font-family: 'JetBrains Mono', monospace;
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
 }
 
+.element-tile.small {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
 .el-num {
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   line-height: 1;
   opacity: 0.78;
   position: absolute;
@@ -209,46 +187,117 @@ html, body {
   left: 6px;
 }
 
+.element-tile.small .el-num {
+  font-size: 0.5rem;
+  top: 4px;
+  left: 5px;
+}
+
 .el-sym {
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin-top: 5px;
 }
 
+.element-tile.small .el-sym {
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .brand-title {
-  margin: 0;
-  font-size: 1.02rem;
+  font-size: 0.99rem;
   font-weight: 600;
   color: var(--fg-high);
-  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .brand-sub {
-  margin: 2px 0 0;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--muted);
+  line-height: 1.3;
 }
 
-/* 3-Way Theme Choice Bar (Principle 9) */
-.theme-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin: 0 22px 16px;
-  padding: 4px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.89rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 9px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-link:hover {
+  color: var(--fg-high);
   background: var(--surface-2);
+}
+
+.nav-link.active {
+  color: var(--fg-high);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--fg-high);
+  background: var(--surface-1);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: border-color 0.15s;
+}
+
+.nav-progress-pill:hover {
+  border-color: var(--accent-border);
+}
+
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.theme-bar-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
 .theme-chip {
   background: transparent;
   color: var(--muted);
   border: none;
-  border-radius: 7px;
-  padding: 6px 8px;
-  font-size: 0.75rem;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -276,184 +325,553 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
+  padding: 12px 20px 18px;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  text-decoration: none;
+  color: var(--fg);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.mobile-nav-link.active {
+  background: var(--accent-soft);
+  color: var(--fg-high);
+}
+
+/* ==========================================================================
+   Page Container & Generous Negative Space
+   ========================================================================== */
+.page-wrap {
+  flex: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 52px 28px 96px;
+}
+
+.page-header {
+  max-width: 760px;
+  margin-bottom: 44px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  color: var(--fg-high);
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  margin: 0 0 16px;
+}
+
+.page-lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* Buttons */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: 11px;
+  padding: 13px 22px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.primary-btn.done {
+  background: var(--green);
+  color: var(--green-ink);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--surface-2);
+  color: var(--fg-high);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 12px 20px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
 
-.icon-btn:hover {
+.secondary-btn:hover {
   background: var(--surface-3);
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
 }
 
-/* Progress Box — Surface Level 2 */
-.progress-box {
-  padding: 0 22px 18px;
-  border-bottom: 1px solid var(--border);
+/* ==========================================================================
+   Home Page: Hero + Mastery Dashboard + 5-Phase Roadmap
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 56px;
 }
 
-.progress-card {
-  background: var(--surface-2);
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero-visual-card {
+  background: var(--surface-1);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 13px 15px;
-  box-shadow: var(--elevation-highlight);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
 }
 
-.progress-meta {
+.hero-canvas {
+  width: 100%;
+  height: 270px;
+  display: block;
+  border-radius: 12px;
+  background: var(--sim-stage);
+  border: 1px solid var(--border);
+}
+
+.hero-visual-caption {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 0.77rem;
   color: var(--muted);
-  margin-bottom: 9px;
+}
+
+/* Dashboard Stat Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 56px;
+}
+
+.stat-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px 24px;
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
   font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--fg-high);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stat-sub {
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-heading-row h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--fg-high);
+  letter-spacing: -0.02em;
+}
+
+/* 5-Phase Roadmap Cards */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.phase-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--fg);
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+
+.phase-card:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.phase-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.phase-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  color: var(--fg-high);
+}
+
+.phase-card p {
+  margin: 0 0 18px;
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.62;
 }
 
 .progress-track {
   height: 6px;
-  background: var(--surface-0);
+  background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
+}
+
+.phase-card:hover .progress-track {
+  background: var(--surface-0);
 }
 
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--accent), var(--green));
-  transition: width 0.4s ease;
+  transition: width 0.35s ease;
 }
 
-/* Curriculum Navigation */
-.curriculum-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px 16px 36px;
-}
-
-.phase-group {
-  margin-bottom: 24px;
-}
-
-.phase-label {
-  font-size: 0.69rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  padding: 4px 10px 8px;
-}
-
-.lesson-item {
+/* ==========================================================================
+   Curriculum Catalog & Filter Bar
+   ========================================================================== */
+.filter-toolbar {
   display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 11px 12px;
-  margin-bottom: 4px;
-  color: var(--fg);
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s, border-color 0.15s;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 
-.lesson-item:hover:not(.locked) {
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-pill:hover {
+  color: var(--fg-high);
   background: var(--surface-2);
 }
 
-.lesson-item.active {
+.filter-pill.active {
+  color: var(--fg-high);
   background: var(--accent-soft);
   border-color: var(--accent-border);
 }
 
-.lesson-item.locked {
-  color: var(--subtle);
-  cursor: default;
+.search-input {
+  background: var(--surface-2);
+  color: var(--fg-high);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  min-width: 230px;
 }
 
-.status-pill {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  font-size: 0.72rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 20px;
+}
+
+.module-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--fg);
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+
+.module-card.unlocked:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.module-card.locked-card {
+  opacity: 0.68;
+}
+
+.module-card h3 {
+  margin: 12px 0 8px;
+  font-size: 1.07rem;
+  color: var(--fg-high);
+  line-height: 1.38;
+}
+
+.module-card p {
+  margin: 0 0 16px;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.topic-chip {
+  font-size: 0.71rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.module-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Dedicated Lesson Classroom Page (`lesson.html`)
+   ========================================================================== */
+.classroom-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.classroom-rail {
+  position: sticky;
+  top: 94px;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px 14px;
+  box-shadow: var(--elevation-highlight);
+}
+
+.rail-heading {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 4px 10px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  color: var(--fg);
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+
+.rail-item:hover:not(.locked) {
+  background: var(--surface-2);
+}
+
+.rail-item.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--fg-high);
+  font-weight: 500;
+}
+
+.rail-item.locked {
+  color: var(--subtle);
+}
+
+.rail-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--muted);
 }
 
-.lesson-item.active .status-pill {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.lesson-item.completed .status-pill {
-  background: var(--green-soft);
-  border-color: var(--green-border);
+.rail-item.done .rail-num {
   color: var(--green);
+  border-color: var(--green-border);
+  background: var(--green-soft);
 }
 
-.lesson-item-body {
-  min-width: 0;
-  flex: 1;
+.rail-item.active .rail-num {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
-.lesson-item-title {
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.4;
-  display: block;
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
   color: var(--fg-high);
 }
 
-.lesson-item.locked .lesson-item-title {
-  color: var(--muted);
-}
-
-.lesson-item-date {
-  font-size: 0.71rem;
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
-  margin-top: 2px;
-  display: block;
-}
-
-.lesson-item.locked .lesson-item-date {
-  color: var(--subtle);
-}
-
-/* Main Reading & Lab Pane — Principle 3: Generous Negative Space */
-.main-pane {
-  flex: 1;
-  min-width: 0;
-  padding: 60px 48px 112px;
-}
-
-.lesson-container {
-  max-width: 840px;
-  margin: 0 auto;
-}
-
+/* Lesson Content Components (Shared by day-XX.js modules) */
 .lesson-badge-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .badge {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 500;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -465,7 +883,7 @@ html, body {
 }
 
 .badge-muted {
-  background: var(--surface-1);
+  background: var(--surface-2);
   color: var(--muted);
   border: 1px solid var(--border);
 }
@@ -477,44 +895,40 @@ html, body {
 }
 
 .lesson-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.45rem);
   font-weight: 700;
   color: var(--fg-high);
   letter-spacing: -0.025em;
   line-height: 1.22;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 }
 
 .lesson-subtitle {
-  font-size: 1.08rem;
+  font-size: 1.07rem;
   line-height: 1.7;
   color: var(--muted);
-  margin: 0 0 44px;
-  max-width: 720px;
+  margin: 0 0 38px;
 }
 
-/* Section Cards — Elevation Level 1 (Tonal depth, NO dark drop shadow) */
 .section-card {
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 34px 36px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
   box-shadow: var(--elevation-highlight), var(--card-shadow);
 }
 
 .section-card h2 {
   margin: 0 0 18px;
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 600;
   color: var(--fg-high);
   letter-spacing: -0.015em;
-  line-height: 1.35;
 }
 
 .section-card p {
   margin: 0 0 18px;
-  color: var(--fg);
 }
 
 .section-card p:last-child {
@@ -527,13 +941,11 @@ html, body {
 }
 
 .section-card li {
-  margin-bottom: 11px;
-  color: var(--fg);
+  margin-bottom: 10px;
 }
 
 .section-card strong {
   color: var(--fg-high);
-  font-weight: 600;
 }
 
 .callout {
@@ -543,7 +955,6 @@ html, body {
   border-radius: 0 12px 12px 0;
   margin: 22px 0 4px;
   font-size: 0.94rem;
-  line-height: 1.68;
 }
 
 .callout-amber {
@@ -551,10 +962,9 @@ html, body {
   background: var(--amber-soft);
 }
 
-/* Inner Feature Cards — Elevation Level 2 (Lighter than Level 1!) */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 18px;
   margin: 22px 0 4px;
 }
@@ -570,18 +980,16 @@ html, body {
 .mini-card h3 {
   margin: 0 0 8px;
   font-size: 0.96rem;
-  font-weight: 600;
   color: var(--fg-high);
 }
 
 .mini-card p {
   margin: 0;
   font-size: 0.88rem;
-  line-height: 1.6;
   color: var(--muted);
 }
 
-/* Interactive Simulator Widget — Elevation Level 2 + Recessed Stage */
+/* Simulator */
 .sim-box {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -608,7 +1016,6 @@ html, body {
   gap: 6px;
 }
 
-/* Interactive Controls — Elevation Level 3 */
 .seg-btn {
   background: var(--surface-3);
   color: var(--fg);
@@ -619,7 +1026,7 @@ html, body {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: all 0.15s;
 }
 
 .seg-btn:hover {
@@ -669,10 +1076,10 @@ html, body {
   color: var(--muted);
 }
 
-/* Recommended Resources — Elevation Level 2 -> 3 on Hover */
+/* Recommended Resources */
 .resource-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
   gap: 16px;
   margin-top: 20px;
 }
@@ -755,7 +1162,7 @@ html, body {
   line-height: 1.58;
 }
 
-/* Quiz Engine — Elevation Level 2 Cards + Level 3 Options */
+/* Quiz */
 .quiz-question {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -774,7 +1181,6 @@ html, body {
   color: var(--fg-high);
   margin: 0 0 14px;
   font-size: 0.98rem;
-  line-height: 1.55;
 }
 
 .quiz-options {
@@ -791,10 +1197,9 @@ html, body {
   border-radius: 10px;
   padding: 13px 16px;
   font-size: 0.9rem;
-  line-height: 1.55;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: all 0.15s;
 }
 
 .quiz-opt:hover:not(:disabled) {
@@ -817,7 +1222,6 @@ html, body {
 .quiz-feedback {
   margin-top: 12px;
   font-size: 0.88rem;
-  line-height: 1.6;
   padding: 12px 15px;
   border-radius: 10px;
   display: none;
@@ -839,41 +1243,77 @@ html, body {
   border: 1px solid var(--red-border);
 }
 
-/* Completion Footer */
 .lesson-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: 36px;
   padding-top: 26px;
   border-top: 1px solid var(--border);
 }
 
-.primary-btn {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: none;
-  border-radius: 11px;
-  padding: 13px 24px;
-  font-size: 0.93rem;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
+/* Glossary & Constants Table */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
 }
 
-.primary-btn:hover {
-  background: var(--accent-hover);
+.glossary-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px 24px;
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
 }
 
-.primary-btn.done {
-  background: var(--green);
-  color: var(--green-ink);
+.glossary-card h3 {
+  margin: 8px 0 8px;
+  font-size: 1.06rem;
+  color: var(--fg-high);
 }
 
-/* Harmonized KaTeX Equations in Dark Mode */
+.glossary-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--fg);
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
 .katex-display {
   margin: 22px 0 !important;
   padding: 14px 18px;
@@ -884,48 +1324,97 @@ html, body {
   color: var(--fg-high);
 }
 
-.sidebar-backdrop {
-  display: none;
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 48px 28px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 36px;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-high);
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.65;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-links-col h4 {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fg-high);
+}
+
+.footer-links-col a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.87rem;
+  transition: color 0.15s;
+}
+
+.footer-links-col a:hover {
+  color: var(--accent);
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 @media (max-width: 960px) {
-  .mobile-header {
-    display: flex;
+  .nav-links,
+  .brand-sub {
+    display: none;
   }
 
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 50;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
+  .mobile-only {
+    display: inline-flex;
   }
 
-  .sidebar.open {
-    transform: translateX(0);
+  .hero-grid,
+  .classroom-layout,
+  .footer-inner {
+    grid-template-columns: 1fr;
   }
 
-  .sidebar-backdrop.open {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 10, 14, 0.68);
-    backdrop-filter: blur(2px);
-    z-index: 45;
+  .classroom-rail {
+    position: static;
+    max-height: 240px;
   }
 
-  .main-pane {
-    padding: 84px 18px 80px;
+  .page-wrap {
+    padding: 34px 18px 72px;
   }
 
   .section-card {
     padding: 24px 20px;
-    margin-bottom: 24px;
-  }
-
-  .sim-box {
-    padding: 16px;
   }
 }
