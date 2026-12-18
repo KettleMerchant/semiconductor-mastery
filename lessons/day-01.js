@@ -81,6 +81,56 @@ export default {
       </ul>
     </div>
   `,
+  resources: [
+    {
+      type: "video",
+      title: "How Does a Transistor Work?",
+      source: "Veritasium · YouTube",
+      meta: "Watch 0:00–3:15",
+      url: "https://www.youtube.com/watch?v=IcrBqCFLHIY",
+      why: "Best visual animation of pure silicon crystals, thermal electron excitation, and how moving vacancies ('holes') carry positive current."
+    },
+    {
+      type: "video",
+      title: "How Semiconductors Work",
+      source: "Ben Eater · YouTube",
+      meta: "Beginner Friendly",
+      url: "https://www.youtube.com/watch?v=33vbFFFn04k",
+      why: "Crystal-clear electronics walkthrough building from atomic shells and silicon conductivity up toward real devices."
+    },
+    {
+      type: "video",
+      title: "Energy Bands in Solids (Conductors, Insulators & Semiconductors)",
+      source: "All About Electronics · YouTube",
+      meta: "12 min lecture",
+      url: "https://www.youtube.com/results?search_query=All+About+Electronics+Energy+Bands+in+Solids",
+      why: "Focused engineering breakdown of Valence Band, Conduction Band, overlapping metal bands, and electron-volt band gaps."
+    },
+    {
+      type: "course",
+      title: "Semiconductor Fundamentals (Unit 1: Energy Bands)",
+      source: "Purdue University (Prof. Mark Lundstrom) · nanoHUB-U",
+      meta: "Free Self-Paced Course",
+      url: "https://nanohub.org/courses/sfun",
+      why: "Gold-standard device-physics primer taught with physical intuition rather than heavy quantum math."
+    },
+    {
+      type: "course",
+      title: "6.012 Microelectronic Devices and Circuits",
+      source: "MIT OpenCourseWare",
+      meta: "Full MIT Lecture Notes",
+      url: "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/",
+      why: "MIT's foundational microelectronics course with complete PDF lecture notes and problem sets from silicon physics to CMOS."
+    },
+    {
+      type: "course",
+      title: "Semiconductor Physics",
+      source: "University of Colorado Boulder · Coursera",
+      meta: "Free to Audit",
+      url: "https://www.coursera.org/learn/semiconductor-physics",
+      why: "Structured university video modules covering Week 1 energy band structures, carrier excitation, and solids."
+    }
+  ],
   quiz: [
     {
       question: "What happens to pure (undoped) Silicon if you cool it all the way down to Absolute Zero ($0\\text{ K}$)?",

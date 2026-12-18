@@ -112,6 +112,35 @@ function renderUpcomingPreview(lesson) {
   `;
 }
 
+function renderResources(resources, container) {
+  const grid = document.createElement('div');
+  grid.className = 'resource-grid';
+
+  resources.forEach(r => {
+    const a = document.createElement('a');
+    a.className = 'resource-card';
+    a.href = r.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+
+    const isVideo = r.type === 'video';
+    a.innerHTML = `
+      <div>
+        <div class="res-top">
+          <span class="res-tag ${isVideo ? 'video' : 'course'}">${isVideo ? '▶ YouTube' : '🎓 Course'}</span>
+          <span class="res-meta">${r.meta || ''}</span>
+        </div>
+        <h3 class="res-title">${r.title} ↗</h3>
+        <p class="res-source">${r.source}</p>
+        <p class="res-why">${r.why}</p>
+      </div>
+    `;
+    grid.appendChild(a);
+  });
+
+  container.appendChild(grid);
+}
+
 function renderQuiz(quizItems, container) {
   quizItems.forEach((q, idx) => {
     const box = document.createElement('div');
@@ -193,6 +222,12 @@ async function loadLessonBySlug(slug) {
       <h1 class="lesson-title">${lesson.title}</h1>
       <p class="lesson-subtitle">${data.subtitle}</p>
       <div id="lessonBody"></div>
+      ${Array.isArray(data.resources) && data.resources.length ? `
+      <div class="section-card" id="resourcesSection">
+        <h2>🎬 Recommended Videos &amp; Online Courses</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 4px;">Handpicked videos and university course modules matched directly to today's topic.</p>
+        <div id="resourcesMount"></div>
+      </div>` : ''}
       <div class="section-card" id="quizSection">
         <h2>⚡ Exit Check — Test Your Intuition</h2>
         <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">Click an answer on each question to verify your mental model before marking today's module complete.</p>
@@ -208,6 +243,10 @@ async function loadLessonBySlug(slug) {
 
     const bodyEl = document.getElementById('lessonBody');
     bodyEl.innerHTML = data.html;
+
+    if (Array.isArray(data.resources) && data.resources.length) {
+      renderResources(data.resources, document.getElementById('resourcesMount'));
+    }
 
     if (Array.isArray(data.quiz)) {
       renderQuiz(data.quiz, document.getElementById('quizMount'));
