@@ -1,42 +1,99 @@
+/* ==========================================================================
+   Silicon From Zero — Dark-First Design System
+   Inspired by the 9 Essential Principles of Dark UI Design:
+   1. No pure #000000 or #FFFFFF surfaces
+   2. Dimmed off-white typography hierarchy (88% / 74% / 52%) to prevent halation
+   3. Generous negative space & breathing room
+   4. Desaturated pastel-tonal accents (no vibrating neon saturation)
+   5. Preserved crystalline "14 Si" brand identity
+   6. Progressive tonal surface elevation instead of dark drop-shadows
+   7. WCAG AA+ contrast & keyboard focus rings
+   8. Dimmed/harmonized simulator & media surfaces
+   9. User theme choice (Dark / System Auto / Light)
+   ========================================================================== */
+
 :root,
 [data-theme="dark"] {
-  --bg: #0b0f17;
-  --bg-elevated: #111827;
-  --card: #151e2e;
-  --card-hover: #1b263b;
-  --border: #24324a;
-  --fg: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-strong: #0284c7;
-  --accent-soft: rgba(56, 189, 248, 0.13);
-  --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --green: #22c55e;
-  --green-soft: rgba(34, 197, 94, 0.14);
-  --red: #ef4444;
-  --red-soft: rgba(239, 68, 68, 0.14);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  /* Tonal Elevation Ladder (0 = deepest base -> 3 = highest interactive layer) */
+  --surface-0: #121418;
+  --surface-1: #181b21;
+  --surface-2: #1f232b;
+  --surface-3: #272c36;
+
+  /* Subtle hairline borders + top-edge light catch instead of drop shadows */
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --elevation-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --card-shadow: none;
+
+  /* Anti-halation Typography Hierarchy (never #FFFFFF) */
+  --fg-high: rgba(241, 245, 249, 0.89);   /* Headings & primary labels */
+  --fg: rgba(232, 238, 245, 0.76);        /* Comfortable long-form body copy */
+  --muted: rgba(218, 226, 236, 0.54);     /* Captions & secondary metadata */
+  --subtle: rgba(218, 226, 236, 0.36);    /* Disabled / locked states */
+
+  /* Desaturated 200/300-range Accents (zero optical vibration on dark grays) */
+  --accent: #7cc4e8;
+  --accent-hover: #96d2f0;
+  --accent-ink: #0d151c;                  /* Dark ink on filled accent buttons */
+  --accent-soft: rgba(124, 196, 232, 0.12);
+  --accent-border: rgba(124, 196, 232, 0.28);
+
+  --amber: #e5b567;
+  --amber-soft: rgba(229, 181, 103, 0.11);
+  --amber-border: rgba(229, 181, 103, 0.28);
+
+  --green: #7bcba0;
+  --green-ink: #0c1a13;
+  --green-soft: rgba(123, 203, 160, 0.12);
+  --green-border: rgba(123, 203, 160, 0.3);
+
+  --red: #e58c8a;
+  --red-soft: rgba(229, 140, 138, 0.12);
+  --red-border: rgba(229, 140, 138, 0.3);
+
+  /* Brand Identity Tile (preserved across themes) */
+  --brand-grad: linear-gradient(135deg, #3b82a6, #4f5d95);
+  --sim-stage: #15181e;
 }
 
 [data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-elevated: #ffffff;
-  --card: #ffffff;
-  --card-hover: #f1f5f9;
-  --border: #e2e8f0;
-  --fg: #0f172a;
-  --muted: #64748b;
-  --accent: #0284c7;
-  --accent-strong: #0369a1;
-  --accent-soft: rgba(2, 132, 199, 0.1);
-  --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.11);
-  --green: #16a34a;
-  --green-soft: rgba(22, 163, 74, 0.11);
-  --red: #dc2626;
-  --red-soft: rgba(220, 38, 38, 0.1);
-  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --surface-0: #f5f7fa;
+  --surface-1: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f6;
+
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --elevation-highlight: none;
+  --card-shadow: 0 6px 22px rgba(15, 23, 42, 0.045);
+
+  --fg-high: #0f172a;
+  --fg: #273449;
+  --muted: #5b6b82;
+  --subtle: #94a3b8;
+
+  --accent: #0369a1;
+  --accent-hover: #075985;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(3, 105, 161, 0.08);
+  --accent-border: rgba(3, 105, 161, 0.24);
+
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.08);
+  --amber-border: rgba(180, 83, 9, 0.22);
+
+  --green: #15803d;
+  --green-ink: #ffffff;
+  --green-soft: rgba(21, 128, 61, 0.09);
+  --green-border: rgba(21, 128, 61, 0.25);
+
+  --red: #b91c1c;
+  --red-soft: rgba(185, 28, 28, 0.08);
+  --red-border: rgba(185, 28, 28, 0.24);
+
+  --brand-grad: linear-gradient(135deg, #0284c7, #4f46e5);
+  --sim-stage: #f1f5f9;
 }
 
 * {
@@ -46,11 +103,20 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background: var(--surface-0);
   color: var(--fg);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* WCAG Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .mono {
@@ -62,16 +128,16 @@ html, body {
   min-height: 100vh;
 }
 
-/* Mobile header */
+/* Mobile Header */
 .mobile-header {
   display: none;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 56px;
-  padding: 0 16px;
-  background: var(--bg-elevated);
+  height: 58px;
+  padding: 0 18px;
+  background: var(--surface-1);
   border-bottom: 1px solid var(--border);
   align-items: center;
   justify-content: space-between;
@@ -81,23 +147,24 @@ html, body {
 .brand-compact {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  color: var(--fg-high);
 }
 
 .brand-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--accent);
 }
 
-/* Sidebar */
+/* Sidebar — Surface Level 1 */
 .sidebar {
-  width: 320px;
+  width: 332px;
   flex-shrink: 0;
-  background: var(--bg-elevated);
+  background: var(--surface-1);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -107,86 +174,143 @@ html, body {
 }
 
 .sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 18px 14px;
-  border-bottom: 1px solid var(--border);
+  padding: 24px 22px 18px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #6366f1);
-  color: #fff;
+/* Periodic Element Brand Mark (Principle 5: Brand Identity) */
+.element-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--brand-grad);
+  color: rgba(255, 255, 255, 0.93);
   font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  font-size: 1.05rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.el-num {
+  font-size: 0.58rem;
+  line-height: 1;
+  opacity: 0.78;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+}
+
+.el-sym {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 5px;
 }
 
 .brand-title {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--fg-high);
   letter-spacing: -0.01em;
 }
 
 .brand-sub {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 0.76rem;
   color: var(--muted);
 }
 
-.icon-btn {
-  background: var(--card);
-  color: var(--fg);
+/* 3-Way Theme Choice Bar (Principle 9) */
+.theme-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0 22px 16px;
+  padding: 4px;
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
+  border-radius: 10px;
+}
+
+.theme-chip {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-chip:hover {
+  color: var(--fg-high);
+}
+
+.theme-chip.active {
+  background: var(--surface-3);
+  color: var(--fg-high);
+  box-shadow: var(--elevation-highlight);
+}
+
+.icon-btn {
+  background: var(--surface-2);
+  color: var(--fg-high);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: background 0.15s, border-color 0.15s;
 }
 
 .icon-btn:hover {
-  background: var(--card-hover);
-  border-color: var(--accent);
+  background: var(--surface-3);
+  border-color: var(--border-strong);
 }
 
-/* Progress box */
+/* Progress Box — Surface Level 2 */
 .progress-box {
-  padding: 14px 18px;
+  padding: 0 22px 18px;
   border-bottom: 1px solid var(--border);
+}
+
+.progress-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 15px;
+  box-shadow: var(--elevation-highlight);
 }
 
 .progress-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   font-weight: 500;
 }
 
 .progress-track {
-  height: 7px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  height: 6px;
+  background: var(--surface-0);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -194,40 +318,40 @@ html, body {
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--accent), var(--green));
-  transition: width 0.35s ease;
+  transition: width 0.4s ease;
 }
 
-/* Curriculum nav */
+/* Curriculum Navigation */
 .curriculum-nav {
   flex: 1;
   overflow-y: auto;
-  padding: 12px 12px 28px;
+  padding: 18px 16px 36px;
 }
 
 .phase-group {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .phase-label {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.69rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   color: var(--muted);
-  padding: 4px 8px 6px;
+  padding: 4px 10px 8px;
 }
 
 .lesson-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 11px;
   width: 100%;
   text-align: left;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 9px;
-  padding: 9px 10px;
-  margin-bottom: 3px;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 4px;
   color: var(--fg);
   cursor: pointer;
   font-family: inherit;
@@ -235,23 +359,23 @@ html, body {
 }
 
 .lesson-item:hover:not(.locked) {
-  background: var(--card-hover);
+  background: var(--surface-2);
 }
 
 .lesson-item.active {
   background: var(--accent-soft);
-  border-color: rgba(56, 189, 248, 0.38);
+  border-color: var(--accent-border);
 }
 
 .lesson-item.locked {
-  opacity: 0.52;
+  color: var(--subtle);
   cursor: default;
 }
 
 .status-pill {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   font-size: 0.72rem;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
@@ -260,7 +384,7 @@ html, body {
   justify-content: center;
   flex-shrink: 0;
   margin-top: 1px;
-  background: var(--card);
+  background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--muted);
 }
@@ -268,12 +392,12 @@ html, body {
 .lesson-item.active .status-pill {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .lesson-item.completed .status-pill {
   background: var(--green-soft);
-  border-color: var(--green);
+  border-color: var(--green-border);
   color: var(--green);
 }
 
@@ -283,23 +407,34 @@ html, body {
 }
 
 .lesson-item-title {
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   display: block;
+  color: var(--fg-high);
+}
+
+.lesson-item.locked .lesson-item-title {
+  color: var(--muted);
 }
 
 .lesson-item-date {
   font-size: 0.71rem;
   color: var(--muted);
   font-family: 'JetBrains Mono', monospace;
+  margin-top: 2px;
+  display: block;
 }
 
-/* Main Content */
+.lesson-item.locked .lesson-item-date {
+  color: var(--subtle);
+}
+
+/* Main Reading & Lab Pane — Principle 3: Generous Negative Space */
 .main-pane {
   flex: 1;
   min-width: 0;
-  padding: 40px 28px 80px;
+  padding: 60px 48px 112px;
 }
 
 .lesson-container {
@@ -312,13 +447,13 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .badge {
   font-size: 0.74rem;
-  font-weight: 600;
-  padding: 4px 10px;
+  font-weight: 500;
+  padding: 5px 12px;
   border-radius: 999px;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -326,11 +461,11 @@ html, body {
 .badge-accent {
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--accent-border);
 }
 
 .badge-muted {
-  background: var(--card);
+  background: var(--surface-1);
   color: var(--muted);
   border: 1px solid var(--border);
 }
@@ -338,57 +473,77 @@ html, body {
 .badge-done {
   background: var(--green-soft);
   color: var(--green);
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  border: 1px solid var(--green-border);
 }
 
 .lesson-title {
-  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
   font-weight: 700;
+  color: var(--fg-high);
   letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin: 0 0 12px;
+  line-height: 1.22;
+  margin: 0 0 16px;
 }
 
 .lesson-subtitle {
-  font-size: 1.06rem;
+  font-size: 1.08rem;
+  line-height: 1.7;
   color: var(--muted);
-  margin: 0 0 32px;
+  margin: 0 0 44px;
+  max-width: 720px;
 }
 
-/* Content blocks */
+/* Section Cards — Elevation Level 1 (Tonal depth, NO dark drop shadow) */
 .section-card {
-  background: var(--card);
+  background: var(--surface-1);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px 26px;
-  margin-bottom: 24px;
-  box-shadow: var(--shadow);
+  border-radius: 16px;
+  padding: 34px 36px;
+  margin-bottom: 32px;
+  box-shadow: var(--elevation-highlight), var(--card-shadow);
 }
 
 .section-card h2 {
-  margin: 0 0 14px;
-  font-size: 1.22rem;
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--fg-high);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 
 .section-card p {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
+  color: var(--fg);
 }
 
 .section-card p:last-child {
   margin-bottom: 0;
 }
 
+.section-card ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.section-card li {
+  margin-bottom: 11px;
+  color: var(--fg);
+}
+
+.section-card strong {
+  color: var(--fg-high);
+  font-weight: 600;
+}
+
 .callout {
   border-left: 3px solid var(--accent);
   background: var(--accent-soft);
-  padding: 14px 16px;
-  border-radius: 0 10px 10px 0;
-  margin: 16px 0;
+  padding: 18px 20px;
+  border-radius: 0 12px 12px 0;
+  margin: 22px 0 4px;
   font-size: 0.94rem;
+  line-height: 1.68;
 }
 
 .callout-amber {
@@ -396,38 +551,44 @@ html, body {
   background: var(--amber-soft);
 }
 
+/* Inner Feature Cards — Elevation Level 2 (Lighter than Level 1!) */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 18px;
+  margin: 22px 0 4px;
 }
 
 .mini-card {
-  background: var(--bg-elevated);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border-radius: 13px;
+  padding: 20px;
+  box-shadow: var(--elevation-highlight);
 }
 
 .mini-card h3 {
-  margin: 0 0 6px;
-  font-size: 0.95rem;
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--fg-high);
 }
 
 .mini-card p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-/* Interactive Simulator Widget */
+/* Interactive Simulator Widget — Elevation Level 2 + Recessed Stage */
 .sim-box {
-  background: var(--bg-elevated);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin: 18px 0 8px;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 24px 0 12px;
+  box-shadow: var(--elevation-highlight);
 }
 
 .sim-controls {
@@ -435,9 +596,9 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -447,27 +608,29 @@ html, body {
   gap: 6px;
 }
 
+/* Interactive Controls — Elevation Level 3 */
 .seg-btn {
-  background: var(--card);
+  background: var(--surface-3);
   color: var(--fg);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 13px;
+  border-radius: 9px;
+  padding: 8px 14px;
   font-size: 0.82rem;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .seg-btn:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-border);
+  color: var(--fg-high);
 }
 
 .seg-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -476,18 +639,21 @@ html, body {
   align-items: center;
   gap: 10px;
   font-size: 0.83rem;
+  color: var(--muted);
 }
 
 .slider-wrap input[type="range"] {
   accent-color: var(--accent);
-  width: 140px;
+  width: 136px;
   cursor: pointer;
 }
 
 .sim-canvas {
   width: 100%;
   display: block;
-  border-radius: 8px;
+  border-radius: 10px;
+  background: var(--sim-stage);
+  border: 1px solid var(--border);
 }
 
 .sim-readout-bar {
@@ -495,38 +661,39 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 12px;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
-/* Recommended Resources (Videos & Courses) */
+/* Recommended Resources — Elevation Level 2 -> 3 on Hover */
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .resource-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--bg-elevated);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 15px 16px;
+  border-radius: 13px;
+  padding: 20px;
   text-decoration: none;
   color: var(--fg);
-  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  box-shadow: var(--elevation-highlight);
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
 }
 
 .resource-card:hover {
-  border-color: var(--accent);
-  background: var(--card-hover);
+  background: var(--surface-3);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
 }
 
@@ -535,29 +702,29 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 11px;
 }
 
 .res-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 8px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 3px 9px;
   border-radius: 6px;
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .res-tag.video {
   background: var(--red-soft);
   color: var(--red);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  border: 1px solid var(--red-border);
 }
 
 .res-tag.course {
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--accent-border);
 }
 
 .res-meta {
@@ -567,80 +734,92 @@ html, body {
 }
 
 .res-title {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.35;
-  margin: 0 0 4px;
+  color: var(--fg-high);
+  line-height: 1.4;
+  margin: 0 0 5px;
 }
 
 .res-source {
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--accent);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .res-why {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.58;
 }
 
-/* Quiz Engine */
+/* Quiz Engine — Elevation Level 2 Cards + Level 3 Options */
 .quiz-question {
-  background: var(--bg-elevated);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 18px;
-  margin-bottom: 16px;
+  border-radius: 13px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--elevation-highlight);
+}
+
+.quiz-question:last-child {
+  margin-bottom: 0;
 }
 
 .quiz-q-text {
   font-weight: 600;
-  margin: 0 0 12px;
-  font-size: 0.97rem;
+  color: var(--fg-high);
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  line-height: 1.55;
 }
 
 .quiz-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .quiz-opt {
   text-align: left;
-  background: var(--card);
+  background: var(--surface-3);
   color: var(--fg);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 11px 14px;
-  font-size: 0.89rem;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .quiz-opt:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--card-hover);
+  border-color: var(--accent-border);
+  color: var(--fg-high);
 }
 
 .quiz-opt.correct {
-  border-color: var(--green);
+  border-color: var(--green-border);
   background: var(--green-soft);
+  color: var(--fg-high);
 }
 
 .quiz-opt.wrong {
-  border-color: var(--red);
+  border-color: var(--red-border);
   background: var(--red-soft);
+  color: var(--fg-high);
 }
 
 .quiz-feedback {
-  margin-top: 10px;
-  font-size: 0.86rem;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: 12px 15px;
+  border-radius: 10px;
   display: none;
 }
 
@@ -650,35 +829,35 @@ html, body {
 
 .quiz-feedback.ok {
   background: var(--green-soft);
-  color: var(--fg);
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--fg-high);
+  border: 1px solid var(--green-border);
 }
 
 .quiz-feedback.nope {
   background: var(--red-soft);
-  color: var(--fg);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--fg-high);
+  border: 1px solid var(--red-border);
 }
 
-/* Completion footer */
+/* Completion Footer */
 .lesson-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-top: 28px;
-  padding-top: 20px;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 26px;
   border-top: 1px solid var(--border);
 }
 
 .primary-btn {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border: none;
-  border-radius: 10px;
-  padding: 12px 22px;
-  font-size: 0.92rem;
+  border-radius: 11px;
+  padding: 13px 24px;
+  font-size: 0.93rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
@@ -686,18 +865,30 @@ html, body {
 }
 
 .primary-btn:hover {
-  background: var(--accent-strong);
+  background: var(--accent-hover);
 }
 
 .primary-btn.done {
   background: var(--green);
+  color: var(--green-ink);
+}
+
+/* Harmonized KaTeX Equations in Dark Mode */
+.katex-display {
+  margin: 22px 0 !important;
+  padding: 14px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow-x: auto;
+  color: var(--fg-high);
 }
 
 .sidebar-backdrop {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .mobile-header {
     display: flex;
   }
@@ -720,15 +911,21 @@ html, body {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(8, 10, 14, 0.68);
+    backdrop-filter: blur(2px);
     z-index: 45;
   }
 
   .main-pane {
-    padding: 78px 16px 64px;
+    padding: 84px 18px 80px;
   }
 
   .section-card {
-    padding: 18px;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+
+  .sim-box {
+    padding: 16px;
   }
 }

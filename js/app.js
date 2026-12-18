@@ -1,9 +1,10 @@
 import { PHASES, LESSONS } from '../lessons/manifest.js';
 
 const STORAGE_COMPLETED = 'semi_mastery_completed_v1';
-const STORAGE_THEME = 'semi_mastery_theme_v1';
+const STORAGE_THEME_MODE = 'semi_mastery_theme_mode_v2'; // 'dark' | 'auto' | 'light'
 
 let completedSlugs = new Set(JSON.parse(localStorage.getItem(STORAGE_COMPLETED) || '[]'));
+let themeMode = localStorage.getItem(STORAGE_THEME_MODE) || 'dark';
 let currentCleanup = null;
 let currentSlug = null;
 
@@ -13,6 +14,9 @@ const progressTextEl = document.getElementById('progressText');
 const progressFillEl = document.getElementById('progressFill');
 const sidebarEl = document.getElementById('sidebar');
 const backdropEl = document.getElementById('sidebarBackdrop');
+const themeChips = document.querySelectorAll('.theme-chip');
+const themeCycleMobile = document.getElementById('themeCycleMobile');
+const systemMedia = window.matchMedia('(prefers-color-scheme: light)');
 
 function saveCompleted() {
   localStorage.setItem(STORAGE_COMPLETED, JSON.stringify([...completedSlugs]));
@@ -27,16 +31,36 @@ function updateProgressUI() {
   progressFillEl.style.width = `${pct}%`;
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(STORAGE_THEME, theme);
-  window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+function resolveTheme(mode) {
+  if (mode === 'auto') {
+    return systemMedia.matches ? 'light' : 'dark';
+  }
+  return mode;
 }
 
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
+function applyThemeMode(mode) {
+  themeMode = mode;
+  localStorage.setItem(STORAGE_THEME_MODE, mode);
+  const resolved = resolveTheme(mode);
+  document.documentElement.setAttribute('data-theme', resolved);
+
+  themeChips.forEach(chip => {
+    const active = chip.dataset.mode === mode;
+    chip.classList.toggle('active', active);
+    chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  if (themeCycleMobile) {
+    themeCycleMobile.textContent = mode === 'dark' ? '☾' : mode === 'light' ? '☀' : '◐';
+    themeCycleMobile.title = `Theme: ${mode.toUpperCase()}`;
+  }
+
+  window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: resolved, mode } }));
 }
+
+systemMedia.addEventListener('change', () => {
+  if (themeMode === 'auto') applyThemeMode('auto');
+});
 
 function closeMobileSidebar() {
   sidebarEl.classList.remove('open');
@@ -59,16 +83,17 @@ function renderSidebar() {
       const isActive = lesson.slug === currentSlug;
       const btn = document.createElement('button');
       btn.className = `lesson-item${isActive ? ' active' : ''}${isDone ? ' completed' : ''}${!lesson.published ? ' locked' : ''}`;
+      if (isActive) btn.setAttribute('aria-current', 'page');
 
       const pill = document.createElement('span');
       pill.className = 'status-pill';
-      pill.textContent = isDone ? '✓' : lesson.published ? lesson.day : '🔒';
+      pill.textContent = isDone ? '✓' : lesson.published ? lesson.day : '·';
 
       const body = document.createElement('span');
       body.className = 'lesson-item-body';
       body.innerHTML = `
         <span class="lesson-item-title">${lesson.title}</span>
-        <span class="lesson-item-date">Day ${lesson.day} · ${lesson.date}${!lesson.published ? ' · Scheduled 9:00 AM' : ''}</span>
+        <span class="lesson-item-date">Day ${lesson.day} · ${lesson.date}${!lesson.published ? ' · 9:00 AM' : ''}</span>
       `;
 
       btn.appendChild(pill);
@@ -101,13 +126,13 @@ function renderUpcomingPreview(lesson) {
   containerEl.innerHTML = `
     <div class="lesson-badge-row">
       <span class="badge badge-muted">Day ${lesson.day} · ${lesson.date}</span>
-      <span class="badge badge-muted">Scheduled · 9:00 AM</span>
+      <span class="badge badge-muted">Unlocks 9:00 AM</span>
     </div>
     <h1 class="lesson-title">${lesson.title}</h1>
-    <p class="lesson-subtitle">This interactive module unlocks automatically on <strong>${lesson.date} at 9:00 AM</strong> (or ask in chat anytime to unlock it early!).</p>
+    <p class="lesson-subtitle">This interactive module unlocks automatically on <strong>${lesson.date} at 9:00 AM</strong>—or message in chat anytime to unlock it early.</p>
     <div class="section-card">
-      <h2>📅 Scheduled Daily Delivery</h2>
-      <p>Your Antigravity tutor pushes a new interactive simulator, visual walkthrough, and self-check quiz to this site every morning at 9:00 AM through January 10.</p>
+      <h2>Scheduled Daily Delivery</h2>
+      <p>Each morning through January 10, your tutor publishes a fresh interactive simulator, engineering breakdown, curated videos/courses, and self-check quiz directly to this page.</p>
     </div>
   `;
 }
@@ -224,13 +249,13 @@ async function loadLessonBySlug(slug) {
       <div id="lessonBody"></div>
       ${Array.isArray(data.resources) && data.resources.length ? `
       <div class="section-card" id="resourcesSection">
-        <h2>🎬 Recommended Videos &amp; Online Courses</h2>
-        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 4px;">Handpicked videos and university course modules matched directly to today's topic.</p>
+        <h2>Recommended Videos &amp; Online Courses</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 6px;">Handpicked videos and university course lectures matched directly to today's topic.</p>
         <div id="resourcesMount"></div>
       </div>` : ''}
       <div class="section-card" id="quizSection">
-        <h2>⚡ Exit Check — Test Your Intuition</h2>
-        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">Click an answer on each question to verify your mental model before marking today's module complete.</p>
+        <h2>Exit Check — Test Your Intuition</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">Select an answer on each question to verify your mental model before marking today's module complete.</p>
         <div id="quizMount"></div>
       </div>
       <div class="lesson-footer">
@@ -275,16 +300,25 @@ async function loadLessonBySlug(slug) {
 
 function getNextLessonLabel(day) {
   const next = LESSONS.find(l => l.day === day + 1);
-  if (!next) return 'Course Complete 🎉';
+  if (!next) return 'Course Complete';
   return `Day ${next.day} (${next.date})`;
 }
 
-// Init theme & listeners
-const savedTheme = localStorage.getItem(STORAGE_THEME) || 'dark';
-applyTheme(savedTheme);
+// Theme switcher listeners
+themeChips.forEach(chip => {
+  chip.addEventListener('click', () => applyThemeMode(chip.dataset.mode));
+});
 
-document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+if (themeCycleMobile) {
+  const order = ['dark', 'auto', 'light'];
+  themeCycleMobile.addEventListener('click', () => {
+    const next = order[(order.indexOf(themeMode) + 1) % order.length];
+    applyThemeMode(next);
+  });
+}
+
+applyThemeMode(themeMode);
+
 document.getElementById('menuToggle').addEventListener('click', () => {
   sidebarEl.classList.toggle('open');
   backdropEl.classList.toggle('open');

@@ -49,7 +49,7 @@ export default {
 
         <div class="sim-readout-bar">
           <span id="simNarrative">Small 1.12 eV gap: room heat kicks a few electrons free, leaving positive holes behind.</span>
-          <span id="simCurrent" class="mono" style="color: var(--fg); font-weight: 600;">Current: Trickle</span>
+          <span id="simCurrent" class="mono" style="color: var(--fg-high); font-weight: 600;">Current: Trickle</span>
         </div>
       </div>
 
@@ -301,15 +301,15 @@ export default {
     function palette() {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
       return {
-        fg: isLight ? "#0f172a" : "#f1f5f9",
-        muted: isLight ? "#64748b" : "#94a3b8",
-        border: isLight ? "#cbd5e1" : "#24324a",
-        card: isLight ? "#ffffff" : "#151e2e",
-        cbFill: isLight ? "rgba(2, 132, 199, 0.11)" : "rgba(56, 189, 248, 0.13)",
-        vbFill: isLight ? "rgba(100, 116, 139, 0.13)" : "rgba(148, 163, 184, 0.14)",
-        electron: isLight ? "#0284c7" : "#38bdf8",
-        hole: isLight ? "#d97706" : "#f59e0b",
-        gapLine: isLight ? "rgba(220, 38, 38, 0.55)" : "rgba(248, 113, 113, 0.65)"
+        fg: isLight ? "#0f172a" : "rgba(241, 245, 249, 0.88)",
+        muted: isLight ? "#5b6b82" : "rgba(218, 226, 236, 0.54)",
+        border: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255, 255, 255, 0.09)",
+        card: isLight ? "#ffffff" : "#1f232b",
+        cbFill: isLight ? "rgba(3, 105, 161, 0.08)" : "rgba(124, 196, 232, 0.10)",
+        vbFill: isLight ? "rgba(100, 116, 139, 0.10)" : "rgba(148, 163, 184, 0.09)",
+        electron: isLight ? "#0369a1" : "#7cc4e8",
+        hole: isLight ? "#b45309" : "#e5b567",
+        gapLine: isLight ? "rgba(185, 28, 28, 0.45)" : "rgba(229, 140, 138, 0.52)"
       };
     }
 

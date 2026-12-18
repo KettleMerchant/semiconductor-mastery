@@ -16,42 +16,53 @@
   <div class="app-shell">
     <!-- Mobile Top Bar -->
     <header class="mobile-header">
-      <button id="menuToggle" class="icon-btn" aria-label="Toggle curriculum menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+      <button id="menuToggle" class="icon-btn" aria-label="Open curriculum navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
         </svg>
       </button>
       <div class="brand-compact">
         <span class="brand-dot"></span>
         <span>Silicon From Zero</span>
       </div>
-      <button id="themeToggleMobile" class="icon-btn" aria-label="Toggle color theme">◐</button>
+      <button id="themeCycleMobile" class="icon-btn" aria-label="Switch color theme" title="Switch theme">☾</button>
     </header>
 
     <!-- Sidebar Backdrop (mobile) -->
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-    <!-- Curriculum Sidebar -->
+    <!-- Curriculum Sidebar (Elevation Level 1) -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-logo">Si</div>
+          <div class="element-tile" aria-hidden="true">
+            <span class="el-num">14</span>
+            <span class="el-sym">Si</span>
+          </div>
           <div>
             <h1 class="brand-title">Silicon From Zero</h1>
-            <p class="brand-sub">Dec 18 – Jan 10 Mastery</p>
+            <p class="brand-sub">24-Day Semiconductor Mastery</p>
           </div>
         </div>
-        <button id="themeToggle" class="icon-btn" title="Switch dark/light theme" aria-label="Switch theme">◐</button>
       </div>
 
-      <!-- Progress Card -->
+      <!-- Theme Choice Segmented Switch (Principle 9: Give Users a Choice) -->
+      <div class="theme-bar" role="group" aria-label="Appearance preference">
+        <button class="theme-chip" data-mode="dark">☾ Dark</button>
+        <button class="theme-chip" data-mode="auto">◐ Auto</button>
+        <button class="theme-chip" data-mode="light">☀ Light</button>
+      </div>
+
+      <!-- Progress Card (Elevation Level 2) -->
       <div class="progress-box">
-        <div class="progress-meta">
-          <span>Mastery Progress</span>
-          <span id="progressText" class="mono">0 / 24</span>
-        </div>
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        <div class="progress-card">
+          <div class="progress-meta">
+            <span>Mastery Progress</span>
+            <span id="progressText" class="mono">0 / 24</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
         </div>
       </div>
 
@@ -59,7 +70,7 @@
       <nav id="curriculumNav" class="curriculum-nav" aria-label="24-Day Curriculum"></nav>
     </aside>
 
-    <!-- Main Lesson Content -->
+    <!-- Main Lesson Canvas (Elevation Level 0) -->
     <main class="main-pane">
       <div id="lessonContainer" class="lesson-container">
         <div class="loading-state">Loading module…</div>
