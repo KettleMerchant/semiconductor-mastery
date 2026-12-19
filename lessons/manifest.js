@@ -49,7 +49,7 @@ export const LESSONS = [
     title: "Inside the Silicon Crystal: Covalent Bonds, Electrons & Holes",
     summary: "Explore Silicon's 4-valence diamond lattice, shared covalent electron pairs, bond breaking, and hole hopping mechanics.",
     topics: ["Diamond Lattice", "4 Valence e⁻", "Bond Generation", "Recombination"],
-    published: false, moduleFile: "day-02.js"
+    published: true, moduleFile: "day-02.js"
   },
   {
     day: 3, date: "Dec 20", phase: 1, slug: "day-03",
